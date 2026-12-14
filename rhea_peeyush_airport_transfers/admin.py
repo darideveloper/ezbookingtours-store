@@ -8,8 +8,9 @@ class SaleAdmin(ModelAdminUnfoldBase):
     list_display = (
         "name",
         "last_name",
-        "sale_datetime",
+        "is_paid",
         "price",
+        "sale_datetime",
         "transport_type",
         "hotel",
         "passengers",
@@ -22,10 +23,8 @@ class SaleAdmin(ModelAdminUnfoldBase):
         "departing_airline",
         "departing_flight",
         "vip_code",
-        "is_paid",
         "phone",
         "email",
-        "stripe_data",
     )
     ordering = ("-sale_datetime", "name", "last_name")
     list_filter = ("sale_datetime", "is_paid", "vip_code", "transport_type")
@@ -67,8 +66,18 @@ class FreeDaysAdmin(ModelAdminUnfoldBase):
     list_display = ("date", "category")
     ordering = ("date", "category")
 
+    def has_module_permission(self, request):
+        # Hidden from the sidebar and the app index; the changelist stays
+        # reachable by its URL.
+        return False
+
 
 @admin.register(models.FreeDaysCategory)
 class FreeDaysCategoryAdmin(ModelAdminUnfoldBase):
     list_display = ("name",)
     ordering = ("name",)
+
+    def has_module_permission(self, request):
+        # Hidden from the sidebar and the app index; the changelist stays
+        # reachable by its URL.
+        return False

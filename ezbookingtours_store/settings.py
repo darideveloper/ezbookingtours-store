@@ -428,11 +428,6 @@ UNFOLD = {
                         "link": reverse_lazy("admin:rhea_peeyush_airport_transfers_vipcode_changelist"),
                     },
                     {
-                        "title": _("Días Gratis"),
-                        "icon": "event",
-                        "link": reverse_lazy("admin:rhea_peeyush_airport_transfers_freedays_changelist"),
-                    },
-                    {
                         "title": _("Hoteles"),
                         "icon": "hotel",
                         "link": reverse_lazy("admin:rhea_peeyush_airport_transfers_hotel_changelist"),
