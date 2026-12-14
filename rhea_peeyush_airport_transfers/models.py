@@ -52,6 +52,69 @@ class Sale(models.Model):
         blank=True,
         null=True
     )
+    transport_type = models.CharField(
+        max_length=150,
+        verbose_name='Tipo de transporte',
+        db_index=True,
+        default=''
+    )
+    hotel = models.CharField(
+        max_length=150,
+        verbose_name='Hotel',
+        db_index=True,
+        default=''
+    )
+    arriving_date = models.DateField(
+        verbose_name='Fecha de llegada',
+        db_index=True,
+        blank=True,
+        null=True
+    )
+    departing_date = models.DateField(
+        verbose_name='Fecha de salida',
+        db_index=True,
+        blank=True,
+        null=True
+    )
+    passengers = models.IntegerField(
+        verbose_name='Pasajeros',
+        default=1,
+        blank=True
+    )
+    arriving_time = models.TimeField(
+        verbose_name='Hora de llegada',
+        blank=True,
+        null=True
+    )
+    arriving_airline = models.CharField(
+        max_length=150,
+        verbose_name='Aerolínea de llegada',
+        default='',
+        blank=True
+    )
+    arriving_flight = models.CharField(
+        max_length=150,
+        verbose_name='Vuelo de llegada',
+        default='',
+        blank=True
+    )
+    departing_time = models.TimeField(
+        verbose_name='Hora de salida',
+        blank=True,
+        null=True
+    )
+    departing_airline = models.CharField(
+        max_length=150,
+        verbose_name='Aerolínea de salida',
+        default='',
+        blank=True
+    )
+    departing_flight = models.CharField(
+        max_length=150,
+        verbose_name='Vuelo de salida',
+        default='',
+        blank=True
+    )
 
     def __str__(self):
         return f"{self.name} {self.last_name} - {self.sale_datetime}"

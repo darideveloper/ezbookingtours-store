@@ -10,6 +10,17 @@ class SaleAdmin(ModelAdminUnfoldBase):
         "last_name",
         "sale_datetime",
         "price",
+        "transport_type",
+        "hotel",
+        "passengers",
+        "arriving_date",
+        "arriving_time",
+        "arriving_airline",
+        "arriving_flight",
+        "departing_date",
+        "departing_time",
+        "departing_airline",
+        "departing_flight",
         "vip_code",
         "is_paid",
         "phone",
@@ -17,8 +28,17 @@ class SaleAdmin(ModelAdminUnfoldBase):
         "stripe_data",
     )
     ordering = ("-sale_datetime", "name", "last_name")
-    list_filter = ("sale_datetime", "is_paid", "vip_code")
-    search_fields = ("name", "last_name", "vip_code", "stripe_data", "phone", "email")
+    list_filter = ("sale_datetime", "is_paid", "vip_code", "transport_type")
+    search_fields = (
+        "name",
+        "last_name",
+        "vip_code",
+        "stripe_data",
+        "phone",
+        "email",
+        "arriving_flight",
+        "departing_flight",
+    )
     list_max_show_all = 50
 
 
